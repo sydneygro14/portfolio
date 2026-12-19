@@ -171,6 +171,8 @@
   .status-badge { display: inline-flex; width: fit-content; align-items: center; margin-top: 1rem; padding: 0.4rem 0.75rem; border-radius: 100px; background: rgba(195,161,224,0.24); color: #9f68c9; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
   .project-card-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-size: 0.8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
   .project-card-link::after { content: ' →'; }
+  #tamagotchi-detail .tamagotchi-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.5rem 0 2rem; }
+  #tamagotchi-detail .tamagotchi-links .project-card-link { font-size: 1.15rem; font-weight: 600; margin-top: 0; padding: 0.4rem 0; }
   .subprojects-grid { display: flex; flex-direction: column; gap: 1.5rem; }
   .subproject-card { display: flex; flex-direction: row; overflow: hidden; background: var(--cream); border-radius: 12px; color: var(--ink); text-decoration: none; }
   .subproject-card-img { width: 240px; min-width: 240px; min-height: 190px; overflow: hidden; }
@@ -428,7 +430,7 @@
       </div>
       <div class="project-card-body">
         <p class="project-card-meta">Nov 2026 &middot; Embedded Systems &middot; ESP32</p>
-        <h3 class="project-card-title">Poodle Tamagotchi</h3>
+        <h3 class="project-card-title">DIY Tamagotchi Project</h3>
         <p class="project-card-desc">A custom virtual pet built in C++ on an ESP32, featuring an SPI TFT display, original pixel-art animations, physical button controls, a strawberry-catching mini-game, and persistent pet statistics.</p>
         <span class="project-card-link">Read more</span>
       </div>
@@ -438,7 +440,7 @@
         <img src="images/neurogpio-pcb-feedback.jpg" alt="NeuroGPIO Raspberry Pi PCB feedback board with LED output" />
       </div>
       <div class="project-card-body">
-        <p class="project-card-meta">2026 &middot; AI/ML &middot; Neurotechnology</p>
+        <p class="project-card-meta">Summer 2026 &middot; AI/ML &middot; Neurotechnology</p>
         <h3 class="project-card-title">NeuroGPIO: EEG Classifier + PCB Feedback Board</h3>
         <p class="project-card-desc">A completed BCI prototype that classifies prerecorded motor-imagery EEG trials with a classical machine-learning pipeline and routes each prediction to a Raspberry Pi PCB feedback board.</p>
         <span class="project-card-link">Read more</span>
@@ -449,7 +451,7 @@
         <img src="images/msp-launchpad-boosterpack.jpg" alt="MSP432 LaunchPad and BoosterPack project screens" />
       </div>
       <div class="project-card-body">
-        <p class="project-card-meta">2026 &middot; Embedded Systems &middot; MSP432</p>
+        <p class="project-card-meta">Spring 2026 &middot; Embedded Systems &middot; MSP432</p>
         <h3 class="project-card-title">MSP432 LaunchPad + BoosterPack Projects</h3>
         <p class="project-card-desc">A sequence of embedded systems builds on the MSP432 LaunchPad and BoosterPack, from a full Minesweeper game to interrupt-driven peripherals, PWM color mixing, UART, timers, and joystick input.</p>
         <span class="project-card-link">Read more</span>
@@ -574,7 +576,7 @@
   <img src="images/tamagotchi-cover.webp" alt="Working ESP32 Poodle Tamagotchi prototype with TFT display, jumper wires, and three breadboard buttons" />
   <div class="project-hero-overlay">
     <p class="project-hero-meta">Nov 2026 &middot; Embedded Systems &middot; C++ &middot; ESP32</p>
-    <h3>Poodle<br>Tamagotchi</h3>
+    <h3>DIY Tamagotchi Project</h3>
   </div>
 </div>
 
@@ -585,7 +587,7 @@
       <p>I built a customized Tamagotchi inspired by my two poodles, whom I miss while I am away at college. I wanted to combine my interests in embedded systems, programming, and graphic design into a small interactive game that I could build from scratch and play on physical hardware.</p>
       <p>The game runs on an ESP32 development board and displays an animated strawberry-themed poodle on an ST7789 TFT LCD. Using three physical buttons, the player can feed the poodle, play a mini-game, put it to sleep, clean up after it, and adjust sound settings. Hunger, happiness, and energy change over time and affect the poodle's expressions and behavior. The pet's statistics and waste count are saved to nonvolatile memory so they survive a restart.</p>
       <p>I developed the firmware in C++ using the Arduino framework and PlatformIO, drew the original poodle artwork by hand, and converted the designs into RGB565 pixel-art sprites. After assembling the hardware, I adjusted the display layout and debugged the game on the physical device. This project strengthened my understanding of SPI interfacing, GPIO input, state-based software, display rendering, and hardware-software integration.</p>
-      <p><a class="project-card-link" href="https://github.com/sydneygro14/poodle-tamagotchi_project" target="_blank" rel="noopener">View code</a> &nbsp;&middot;&nbsp; <a class="project-card-link" href="https://sydneygro14.github.io/poodle-tamagotchi_project/previews/" target="_blank" rel="noopener">Browser display preview</a></p>
+      <p class="tamagotchi-links"><a class="project-card-link" href="https://github.com/sydneygro14/poodle-tamagotchi_project" target="_blank" rel="noopener">View code</a><a class="project-card-link" href="https://sydneygro14.github.io/poodle-tamagotchi_project/previews/" target="_blank" rel="noopener">Browser display preview</a></p>
       <h4>Hardware &amp; Circuit Design</h4>
       <p>The prototype uses a USB-powered ESP32-WROOM-32 development board, an ST7789 color TFT LCD, three momentary push buttons, and a low-current piezo buzzer. I connected the components using a breadboard and jumper wires and used a shared ground for the controls and display.</p>
       <ul class="pipeline-list">
@@ -936,7 +938,7 @@
 <div class="project-hero">
   <img src="images/msp-launchpad-boosterpack.jpg" alt="MSP432 LaunchPad and BoosterPack project screens" />
   <div class="project-hero-overlay">
-    <p class="project-hero-meta">2026 &middot; ECE 2564 &middot; Embedded Systems</p>
+    <p class="project-hero-meta">Spring 2026 &middot; ECE 2564 &middot; Embedded Systems</p>
     <h3>MSP432 LaunchPad<br>+ BoosterPack</h3>
   </div>
 </div>
