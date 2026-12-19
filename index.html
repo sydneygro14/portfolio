@@ -195,7 +195,7 @@
   .project-hero-badge { display: inline-flex; width: 100%; max-width: 100%; box-sizing: border-box; background: var(--accent); color: white; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: 100px; line-height: 1.35; }
   .project-body { padding: 0 10vw; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
   .project-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 5rem; align-items: start; }
-  .project-intro.neurogpio-intro { grid-template-columns: minmax(0, 920px); gap: 0; max-width: 980px; margin-left: auto; margin-right: auto; }
+  .project-intro.neurogpio-intro, .project-intro.tamagotchi-intro { grid-template-columns: minmax(0, 920px); gap: 0; max-width: 980px; margin-left: auto; margin-right: auto; }
   .project-hero.neurogpio-hero img { object-position: center center; }
   .project-hero.neurogpio-hero .project-hero-overlay { justify-content: flex-start; background: linear-gradient(135deg, rgba(26,26,46,0.88) 0%, rgba(26,26,46,0.42) 38%, rgba(26,26,46,0.08) 100%); }
   .project-intro h4 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem; line-height: 1.3; }
@@ -422,6 +422,17 @@
   <p class="section-label">Selected Projects</p>
   <h2 class="reveal">Things I built,<br>broke, and fixed.</h2>
   <div class="projects-grid">
+    <a class="project-card reveal" onclick="showProject('tamagotchi'); return false;" href="#">
+      <div class="project-card-img">
+        <img src="images/tamagotchi-cover.webp" alt="ESP32 Poodle Tamagotchi prototype with TFT display and breadboard controls" />
+      </div>
+      <div class="project-card-body">
+        <p class="project-card-meta">Nov 2026 &middot; Embedded Systems &middot; ESP32</p>
+        <h3 class="project-card-title">Poodle Tamagotchi</h3>
+        <p class="project-card-desc">A custom virtual pet built in C++ on an ESP32, featuring an SPI TFT display, original pixel-art animations, physical button controls, a strawberry-catching mini-game, and persistent pet statistics.</p>
+        <span class="project-card-link">Read more</span>
+      </div>
+    </a>
     <a class="project-card reveal" onclick="showProject('neurogpio'); return false;" href="#">
       <div class="project-card-img">
         <img src="images/neurogpio-pcb-feedback.jpg" alt="NeuroGPIO Raspberry Pi PCB feedback board with LED output" />
@@ -553,6 +564,83 @@
   <span>&copy; 2026 Sydney Groves</span>
   <span>Virginia Tech &middot; Computer Engineering &amp; Computational Neuroscience</span>
 </footer>
+</div>
+
+<!-- TAMAGOTCHI DETAIL -->
+<div id="tamagotchi-detail" class="telescope-detail">
+<button class="back-btn" onclick="showMain()">&#8592; Back to projects</button>
+
+<div class="project-hero">
+  <img src="images/tamagotchi-cover.webp" alt="Working ESP32 Poodle Tamagotchi prototype with TFT display, jumper wires, and three breadboard buttons" />
+  <div class="project-hero-overlay">
+    <p class="project-hero-meta">Nov 2026 &middot; Embedded Systems &middot; C++ &middot; ESP32</p>
+    <h3>Poodle<br>Tamagotchi</h3>
+  </div>
+</div>
+
+<div class="project-body">
+  <div class="project-intro reveal tamagotchi-intro">
+    <div>
+      <h4>Project Overview</h4>
+      <p>I built a customized Tamagotchi inspired by my two poodles, whom I miss while I am away at college. I wanted to combine my interests in embedded systems, programming, and graphic design into a small interactive game that I could build from scratch and play on physical hardware.</p>
+      <p>The game runs on an ESP32 development board and displays an animated strawberry-themed poodle on an ST7789 TFT LCD. Using three physical buttons, the player can feed the poodle, play a mini-game, put it to sleep, clean up after it, and adjust sound settings. Hunger, happiness, and energy change over time and affect the poodle's expressions and behavior. The pet's statistics and waste count are saved to nonvolatile memory so they survive a restart.</p>
+      <p>I developed the firmware in C++ using the Arduino framework and PlatformIO, drew the original poodle artwork by hand, and converted the designs into RGB565 pixel-art sprites. After assembling the hardware, I adjusted the display layout and debugged the game on the physical device. This project strengthened my understanding of SPI interfacing, GPIO input, state-based software, display rendering, and hardware-software integration.</p>
+      <p><a class="project-card-link" href="https://github.com/sydneygro14/poodle-tamagotchi_project" target="_blank" rel="noopener">View code</a> &nbsp;&middot;&nbsp; <a class="project-card-link" href="https://sydneygro14.github.io/poodle-tamagotchi_project/previews/" target="_blank" rel="noopener">Browser display preview</a></p>
+      <h4>Hardware &amp; Circuit Design</h4>
+      <p>The prototype uses a USB-powered ESP32-WROOM-32 development board, an ST7789 color TFT LCD, three momentary push buttons, and a low-current piezo buzzer. I connected the components using a breadboard and jumper wires and used a shared ground for the controls and display.</p>
+      <ul class="pipeline-list">
+        <li><strong>Microcontroller:</strong> the ESP32 executes the game logic, manages timing, reads buttons, and sends graphics to the LCD.</li>
+        <li><strong>Display:</strong> the ST7789 uses hardware SPI with clock on GPIO18 and MOSI on GPIO23. The firmware assigns chip select to GPIO5, data/command to GPIO21, and reset to GPIO22; the display uses 3.3 V power and ground. SPI is configured at 20 MHz.</li>
+        <li><strong>Button controls:</strong> left (GPIO32), right (GPIO33), and action (GPIO27) are wired to ground and use internal pull-up resistors. A pressed button reads LOW, and software debouncing prevents a single press from being counted multiple times.</li>
+        <li><strong>Sound:</strong> a piezo buzzer on GPIO26 provides short tones for button feedback and successful strawberry catches. Sound can be muted from the settings screen.</li>
+      </ul>
+      <h4 style="margin-top:2rem;">Software &amp; Game Logic</h4>
+      <p>The firmware uses two separate state enums: <code>GameState</code> tracks the home, menu, settings, and mini-game screens, while <code>PetAction</code> tracks walking, sleeping, eating, playing, and sad animations. Arduino's <code>setup()</code> initializes the hardware, reads stored statistics, and sets up timers; <code>loop()</code> polls the buttons and dispatches behavior for the current state.</p>
+      <ul class="pipeline-list">
+        <li><strong>Input &amp; timing:</strong> the Button structure uses a 30 ms debounce interval. Independent <code>millis()</code> timers schedule animation frames, movement, stat updates, waste generation, and the mini-game without waiting for long blocking delays.</li>
+        <li><strong>Pet needs:</strong> on the home screen, hunger and energy decrease by one point every 30 seconds while awake; happiness decreases faster when waste is present. Hunger or happiness at or below 20 triggers a sad animation, and depleted energy triggers sleep. Values are clamped between 0 and 100.</li>
+        <li><strong>Feeding &amp; sleep:</strong> feeding adds 20 hunger points and starts the eating animation. Sleep restores 10 energy points per 30-second update until full, while the renderer switches to a starry nighttime background.</li>
+        <li><strong>Mini-game:</strong> the player moves left and right in 16-pixel increments to catch falling strawberries. The strawberry's vertical position updates every 85 ms, and coordinate-based collision checks detect catches and increment the score. After 15 seconds, the game awards happiness based on the score and returns to the home screen.</li>
+        <li><strong>Cleaning:</strong> waste appears every five minutes while awake on the home screen, up to three icons. Selecting Clean clears the waste and adds five happiness points when there is something to clean.</li>
+        <li><strong>Persistent storage:</strong> the ESP32 Preferences library stores hunger, happiness, energy, and waste count in nonvolatile storage. The values are loaded and constrained at startup, so a reset does not erase the pet's progress.</li>
+      </ul>
+      <h4 style="margin-top:2rem;">Graphics &amp; Display Rendering</h4>
+      <p>I converted my original artwork into RGB565 sprite arrays in <code>src/Sprites.cpp</code>, with declarations in <code>include/Sprites.h</code>. The renderer reads sprite pixels from program memory, treats black pixels as transparent, and scales the 90 &times; 90 poodle sprites to 110 &times; 110 pixels. Horizontal flipping allows the same walking frames to be used in both directions.</p>
+      <p>Rather than clearing and redrawing the entire screen for every animation, the firmware composites the pet, background, and other moving objects in a shared 16-bit frame buffer. This reduces visible flicker while the poodle walks and the strawberries fall. The game also redraws the mini-game score and countdown only when their values change. The display is controlled by the Adafruit GFX and ST7789 libraries, with board and library dependencies managed in <code>platformio.ini</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="parts-section">
+  <p class="parts-label">Game Interface</p>
+  <h3 class="reveal">Screen States &amp; Animations</h3>
+  <div class="screen-grid reveal">
+    <div class="screen-card">
+      <img src="images/tamagotchi-home.webp" alt="Home Screen of the Poodle Tamagotchi browser display preview" />
+      <div class="screen-caption"><div class="part-title">Home Screen</div><div class="part-subtitle">Walking animation &amp; pet statistics</div><p class="part-desc">The poodle walks across the daytime screen while hunger, happiness, and energy are displayed. The firmware reverses direction at the screen edges and selects the appropriate animation based on the pet's needs.</p></div>
+    </div>
+    <div class="screen-card">
+      <img src="images/tamagotchi-play.webp" alt="After Playing of the Poodle Tamagotchi browser display preview" />
+      <div class="screen-caption"><div class="part-title">After Playing</div><div class="part-subtitle">Happiness reward &amp; happy animation</div><p class="part-desc">After the 15-second strawberry-catching game, the poodle celebrates. Catching at least five strawberries increases the happiness reward from 15 to 25 points; playing also uses 10 energy points.</p></div>
+    </div>
+    <div class="screen-card">
+      <img src="images/tamagotchi-sleep.webp" alt="Sleep Mode of the Poodle Tamagotchi browser display preview" />
+      <div class="screen-caption"><div class="part-title">Sleep Mode</div><div class="part-subtitle">Energy recovery &amp; nighttime graphics</div><p class="part-desc">The display switches to a navy background with a moon and stars. Energy recovers in 10-point increments every 30 seconds while the pet sleeps, and the poodle wakes automatically when energy is full.</p></div>
+    </div>
+    <div class="screen-card">
+      <img src="images/tamagotchi-feed.webp" alt="Feeding Animation of the Poodle Tamagotchi browser display preview" />
+      <div class="screen-caption"><div class="part-title">Feeding Animation</div><div class="part-subtitle">Hunger recovery</div><p class="part-desc">Feeding increases the hunger stat by 20 points, capped at 100, and triggers a three-second eating animation before the poodle returns to its normal behavior.</p></div>
+    </div>
+    <div class="screen-card">
+      <img src="images/tamagotchi-settings.webp" alt="Settings Screen of the Poodle Tamagotchi browser display preview" />
+      <div class="screen-caption"><div class="part-title">Settings Screen</div><div class="part-subtitle">Sound control</div><p class="part-desc">The left and right buttons navigate the settings menu, and the action button toggles the buzzer sounds on or off.</p></div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:3rem 10vw;">
+  <button class="back-btn" style="padding:0;" onclick="showMain()">&#8592; Back to all projects</button>
+</div>
 </div>
 
 <!-- NEUROGPIO DETAIL -->
