@@ -183,6 +183,13 @@
   .screen-card img { width: 100%; height: 260px; object-fit: contain; display: block; background: #f5f2eb; }
   .screen-caption { padding: 1rem 1.25rem 1.2rem; }
 
+  .project-intro.ai-workspace-intro { grid-template-columns: minmax(0, 920px); gap: 0; max-width: 980px; margin-left: auto; margin-right: auto; }
+  .project-hero.ai-workspace-hero { background: var(--ink); }
+  .project-hero.ai-workspace-hero img { object-fit: contain; object-position: center top; }
+  .project-hero.ai-workspace-hero .project-hero-overlay { background: linear-gradient(to top, rgba(26,26,46,1) 0%, rgba(26,26,46,0.72) 13%, transparent 40%); }
+  #ai-workspace-detail .ai-workspace-links { margin: 1.5rem 0 2rem; }
+  #ai-workspace-detail .ai-workspace-links .project-card-link { font-size: 1.15rem; font-weight: 600; margin-top: 0; padding: 0.4rem 0; }
+
   /* TELESCOPE DETAIL */
   .telescope-detail { display: none; padding-top: 5rem; position: relative; z-index: 1; }
   .telescope-detail.active { display: block; min-height: 100vh; background: var(--paper); }
@@ -424,6 +431,17 @@
   <p class="section-label">Selected Projects</p>
   <h2 class="reveal">Things I built,<br>broke, and fixed.</h2>
   <div class="projects-grid">
+    <a class="project-card reveal" onclick="showProject('ai-workspace'); return false;" href="#">
+      <div class="project-card-img">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20640%22%3E%3Crect%20width%3D%22960%22%20height%3D%22640%22%20fill%3D%22%231a1a2e%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c3a1e0%22%20opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M0%20100H960M0%20180H960M0%20260H960M0%20340H960M0%20420H960M0%20500H960M0%20580H960M80%200V640M160%200V640M240%200V640M320%200V640M400%200V640M480%200V640M560%200V640M640%200V640M720%200V640M800%200V640M880%200V640%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23c3a1e0%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M272%20230h105m206%200h105M480%20315v70m-103%200h206%22%2F%3E%3Cpath%20d%3D%22m363%20217%2014%2013-14%2013m311-26%2014%2013-14%2013%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23302b43%22%20stroke%3D%22%23c3a1e0%22%20stroke-width%3D%223%22%3E%3Crect%20x%3D%2280%22%20y%3D%22150%22%20width%3D%22192%22%20height%3D%22160%22%20rx%3D%2215%22%2F%3E%3Crect%20x%3D%22377%22%20y%3D%22145%22%20width%3D%22206%22%20height%3D%22170%22%20rx%3D%2215%22%2F%3E%3Crect%20x%3D%22688%22%20y%3D%22150%22%20width%3D%22192%22%20height%3D%22160%22%20rx%3D%2215%22%2F%3E%3Crect%20x%3D%22377%22%20y%3D%22385%22%20width%3D%22206%22%20height%3D%2272%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ede9df%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M139%20181h54l23%2023v53h-77z%20M193%20181v23h23%20M152%20222h49M152%20237h49%22%2F%3E%3Cpath%20d%3D%22M438%20181h84v15h-84zM438%20208h84v15h-84zM438%20235h84v15h-84z%22%2F%3E%3Ccircle%20cx%3D%22773%22%20cy%3D%22213%22%20r%3D%2228%22%2F%3E%3Cpath%20d%3D%22m793%20233%2025%2025%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2221%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2eb%22%3E%3Ctext%20x%3D%22176%22%20y%3D%22285%22%3EDocuments%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%22282%22%3ECorpus%20index%3C%2Ftext%3E%3Ctext%20x%3D%22784%22%20y%3D%22285%22%3ERanked%20search%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%22430%22%3EContext%20builder%3C%2Ftext%3E%3C%2Fg%3E%3Ctext%20x%3D%22480%22%20y%3D%22535%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20letter-spacing%3D%223%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c3a1e0%22%3ESOFTWARE%20ARCHITECTURE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="AI Workspace architecture illustration: documents, corpus index, ranked search and context builder" />
+      </div>
+      <div class="project-card-body">
+        <p class="project-card-meta">Fall 2026 &middot; Software Engineering &middot; C++</p>
+        <h3 class="project-card-title">AI Workspace: Document Search &amp; Context Explorer</h3>
+        <p class="project-card-desc">A C++17 and Qt6 desktop application that indexes documents, ranks relevant text passages, and assembles context, with background processing and a local socket client/server interface.</p>
+        <span class="project-card-link">Read more</span>
+      </div>
+    </a>
     <a class="project-card reveal" onclick="showProject('tamagotchi'); return false;" href="#">
       <div class="project-card-img">
         <img src="images/tamagotchi-cover.webp" alt="ESP32 Poodle Tamagotchi prototype with TFT display and breadboard controls" />
@@ -566,6 +584,47 @@
   <span>&copy; 2026 Sydney Groves</span>
   <span>Virginia Tech &middot; Computer Engineering &amp; Computational Neuroscience</span>
 </footer>
+</div>
+
+<!-- AI WORKSPACE DETAIL -->
+<div id="ai-workspace-detail" class="telescope-detail">
+<button class="back-btn" onclick="showMain()">&#8592; Back to projects</button>
+
+<div class="project-hero ai-workspace-hero">
+  <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20640%22%3E%3Crect%20width%3D%22960%22%20height%3D%22640%22%20fill%3D%22%231a1a2e%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c3a1e0%22%20opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M0%20100H960M0%20180H960M0%20260H960M0%20340H960M0%20420H960M0%20500H960M0%20580H960M80%200V640M160%200V640M240%200V640M320%200V640M400%200V640M480%200V640M560%200V640M640%200V640M720%200V640M800%200V640M880%200V640%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23c3a1e0%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M272%20230h105m206%200h105M480%20315v70m-103%200h206%22%2F%3E%3Cpath%20d%3D%22m363%20217%2014%2013-14%2013m311-26%2014%2013-14%2013%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23302b43%22%20stroke%3D%22%23c3a1e0%22%20stroke-width%3D%223%22%3E%3Crect%20x%3D%2280%22%20y%3D%22150%22%20width%3D%22192%22%20height%3D%22160%22%20rx%3D%2215%22%2F%3E%3Crect%20x%3D%22377%22%20y%3D%22145%22%20width%3D%22206%22%20height%3D%22170%22%20rx%3D%2215%22%2F%3E%3Crect%20x%3D%22688%22%20y%3D%22150%22%20width%3D%22192%22%20height%3D%22160%22%20rx%3D%2215%22%2F%3E%3Crect%20x%3D%22377%22%20y%3D%22385%22%20width%3D%22206%22%20height%3D%2272%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ede9df%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M139%20181h54l23%2023v53h-77z%20M193%20181v23h23%20M152%20222h49M152%20237h49%22%2F%3E%3Cpath%20d%3D%22M438%20181h84v15h-84zM438%20208h84v15h-84zM438%20235h84v15h-84z%22%2F%3E%3Ccircle%20cx%3D%22773%22%20cy%3D%22213%22%20r%3D%2228%22%2F%3E%3Cpath%20d%3D%22m793%20233%2025%2025%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2221%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f5f2eb%22%3E%3Ctext%20x%3D%22176%22%20y%3D%22285%22%3EDocuments%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%22282%22%3ECorpus%20index%3C%2Ftext%3E%3Ctext%20x%3D%22784%22%20y%3D%22285%22%3ERanked%20search%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%22430%22%3EContext%20builder%3C%2Ftext%3E%3C%2Fg%3E%3Ctext%20x%3D%22480%22%20y%3D%22535%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20letter-spacing%3D%223%22%20text-anchor%3D%22middle%22%20fill%3D%22%23c3a1e0%22%3ESOFTWARE%20ARCHITECTURE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Illustrated architecture of the document search and context exploration pipeline" />
+  <div class="project-hero-overlay">
+    <p class="project-hero-meta">Fall 2026 &middot; Applied Software Design &middot; Virginia Tech</p>
+    <h3>AI Workspace</h3>
+  </div>
+</div>
+
+<div class="project-body">
+  <div class="project-intro reveal ai-workspace-intro">
+    <div>
+      <h4>Project Overview</h4>
+      <p>For my Applied Software Design course at Virginia Tech, I developed AI Workspace, a C++17 desktop application for organizing documents, searching their contents, and building relevant context from retrieved passages. The project progressed through several milestones, from the document-processing core to a Qt6 graphical interface and a multithreaded application with local interprocess communication.</p>
+      <p>The application lets a user add documents, build a searchable corpus, inspect indexed terms, rank matching passages, and assemble context. Rather than relying on a language model to search the documents, the retrieval engine uses text processing and term-frequency/inverse-document-frequency (TF-IDF) scoring to identify relevant chunks.</p>
+      <p class="ai-workspace-links"><a class="project-card-link" href="https://github.com/sydneygro14/fl26_m4_sydneygro14" target="_blank" rel="noopener">View code on GitHub</a></p>
+      <h4>Software Architecture &amp; Retrieval</h4>
+      <ul class="pipeline-list">
+        <li><strong>Document processing:</strong> a modular C++ core manages documents, tokenizes text, breaks documents into chunks, and builds a corpus index.</li>
+        <li><strong>Search:</strong> an inverted index and TF-IDF-based ranking retrieve relevant passages, with a query-term coverage adjustment and deterministic result ordering.</li>
+        <li><strong>Context exploration:</strong> users can inspect indexed terms and construct context from retrieved document passages.</li>
+        <li><strong>Graphical interface:</strong> the Qt6 application separates the workspace, search, term inspector, and context panels into individual widgets connected through signals and slots.</li>
+      </ul>
+      <h4 style="margin-top:2rem;">Multithreading &amp; Interprocess Communication</h4>
+      <p>One of the main design challenges was keeping the interface responsive while the corpus was being rebuilt. I moved processing to a background worker using <code>std::async</code> and a copy of the workspace. A Qt timer checks for completion without blocking the GUI thread, and a generation counter prevents an outdated corpus from being accepted if the user adds a document or resets the workspace during a build.</p>
+      <p>I also implemented a local Unix-domain socket interface and a command-line client for adding documents from another process. The protocol uses length-prefixed messages, handles fragmented reads and writes, validates incoming paths, and queues accepted requests back onto the GUI thread.</p>
+      <h4 style="margin-top:2rem;">Testing &amp; Validation</h4>
+      <p>I used automated tests to check GUI behavior, stale build results, failure handling, and socket communication, including fragmented requests. CMake manages the application and test builds, and CTest runs the test executable. The final milestone brought together object-oriented design, concurrency, error handling, and testing in a single application.</p>
+      <div class="aside"><strong>Tools &amp; technologies:</strong> C++17, Qt6 Widgets, CMake, CTest, Git, object-oriented programming, multithreading, Unix-domain sockets, and information retrieval.</div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:3rem 10vw;">
+  <button class="back-btn" style="padding:0;" onclick="showMain()">&#8592; Back to all projects</button>
+</div>
 </div>
 
 <!-- TAMAGOTCHI DETAIL -->
